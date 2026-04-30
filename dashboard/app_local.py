@@ -11,9 +11,9 @@ st.set_page_config(page_title="Marketing ROI Dashboard", layout="wide")
 st.title("Dashboard Marketing ROI ")
 
 st.sidebar.header("Simulation budgétaire")
-tv = st.sidebar.slider("Budget TV", 0.0, 300.0, 100.0)
-radio = st.sidebar.slider("Budget Radio", 0.0, 100.0, 25.0)
-social = st.sidebar.slider("Budget Social Media", 0.0, 100.0, 50.0)
+tv = st.sidebar.slider("Budget TV en Millions", 0.0, 300.0, 100.0)
+radio = st.sidebar.slider("Budget Radio en Millions", 0.0, 100.0, 25.0)
+social = st.sidebar.slider("Budget Social Media en Millions", 0.0, 100.0, 50.0)
 influencer = st.sidebar.selectbox("Type d’influenceur", le.classes_)
 
 budget_total = tv + radio + social
@@ -36,11 +36,11 @@ if st.button("Lancer la prédiction"):
     prediction = model.predict(input_df)[0]
 
 col1, col2, col3 = st.columns(3)
-col1.metric("Budget total", f"{budget_total:.2f} M")
+col1.metric("Budget total en Millions", f"{budget_total:.2f} M")
 if prediction is not None:
     roi = prediction / budget_total if budget_total > 0 else 0
-    col2.metric("Ventes prédites", f"{prediction:.2f} M")
-    col3.metric("ROI estimé", f"{roi:.2f}")
+    col2.metric("Ventes prédites en Millions", f"{prediction:.2f} M")
+    col3.metric("ROI estimé en Millions", f"{roi:.2f} M")
     if roi < 0.08:
         st.error("Avece budget, les ventes risquent d'être trop faibles pour être rentables :( ")
     elif roi < 0.15:

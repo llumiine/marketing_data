@@ -1,6 +1,6 @@
 import requests
 
-BASE_URL = "http://localhost:8000"
+BASE_URL = "http://localhost:8081"
 
 # Test 1: Health check
 response = requests.get(f"{BASE_URL}/health")

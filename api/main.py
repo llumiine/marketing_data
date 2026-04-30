@@ -26,8 +26,7 @@ app.add_middleware(
 
 # Chargement du modèle au démarrage
 try:
-    model = load_model("models/model.pkl")
-    scaler = load_model("models/scaler.pkl")  # Si vous avez un scaler
+    model = load_model("../models/model_rf.pkl")
     logger.info("Model loaded successfully")
 except Exception as e:
     logger.error(f"Failed to load model: {e}")
